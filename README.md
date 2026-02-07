@@ -1,14 +1,14 @@
-# 🍰 KandyKaffe Restaurant Management System
+#  KandyKaffe Restaurant Management System
 
 A full-stack microservices-based restaurant management system built with .NET 8, featuring a comprehensive web application for managing menu items, orders, customers, and more.
 
-## 🎯 Project Overview
+##  Project Overview
 
 KandyKaffe is a modern restaurant management platform that demonstrates enterprise-level architecture patterns and best practices. The system is built using a microservices architecture, allowing for scalability, maintainability, and independent deployment of services.
 
-## ✨ Key Features
+##  Key Features
 
-- **🔐 Authentication & Authorization**: Secure JWT-based authentication with role-based access control
+- ** Authentication & Authorization**: Secure JWT-based authentication with role-based access control
 - **🍕 Product Management**: Comprehensive product catalog with categories and subcategories
 - **🛒 Shopping Cart**: Real-time cart management with product customization
 - **🎟️ Coupon System**: Flexible discount and promotion management
