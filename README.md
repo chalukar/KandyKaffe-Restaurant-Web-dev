@@ -11,14 +11,14 @@ KandyKaffe is a modern restaurant management platform that demonstrates enterpri
 - **Authentication & Authorization**: Secure JWT-based authentication with role-based access control
 - **Product Management**: Comprehensive product catalog with categories and subcategories
 - **Shopping Cart**: Real-time cart management with product customization
-- **🎟️ Coupon System**: Flexible discount and promotion management
-- **📦 Order Processing**: Complete order lifecycle management from placement to fulfillment
-- **📧 Email Notifications**: Automated email notifications for order updates
-- **🎁 Reward System**: Customer loyalty and rewards program
-- **🌐 API Gateway**: Centralized API gateway using Ocelot for routing and load balancing
-- **📊 Responsive Web UI**: Modern ASP.NET Core MVC web application
+- **Coupon System**: Flexible discount and promotion management
+- **Order Processing**: Complete order lifecycle management from placement to fulfillment
+- **Email Notifications**: Automated email notifications for order updates
+- **Reward System**: Customer loyalty and rewards program
+- **API Gateway**: Centralized API gateway using Ocelot for routing and load balancing
+- **Responsive Web UI**: Modern ASP.NET Core MVC web application
 
-## 🏗️ Architecture
+## Architecture
 
 This project follows a **microservices architecture** pattern with the following services:
 
@@ -45,7 +45,7 @@ KandyKaffe/
 - **Database per Service**: Each microservice has its own database for data isolation
 - **RESTful APIs**: All services expose RESTful APIs with Swagger documentation
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 ### Backend
 - **.NET 8** - Latest .NET framework
@@ -69,7 +69,7 @@ KandyKaffe/
 - **Git** - Version control
 - **PowerShell** - Automation scripts
 
-## 📋 Prerequisites
+##  Prerequisites
 
 Before running this project, ensure you have:
 
@@ -82,7 +82,7 @@ Before running this project, ensure you have:
 - [Azure Subscription](https://azure.microsoft.com/) (for Azure Service Bus)
 - [Stripe Account](https://stripe.com/) (for payment processing)
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Clone the Repository
 
