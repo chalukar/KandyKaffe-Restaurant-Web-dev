@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Order Management";
+}
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<div class="card form-card shadow-lg border-0 mt-4">
+	<div class="card-header form-card-header header-index-gradient text-white py-4">
+		<div class="row align-items-center">
+			<div class="col-md-7">
+				<h2 class="mb-0 fw-bold text-white">
+					<i class="bi bi-receipt-cutoff me-2"></i>Order Management
+				</h2>
+				<p class="mb-0 mt-2 opacity-75">View and manage all customer orders efficiently</p>
+			</div>
+			<div class="col-md-5 text-end">
+				@{
+					var currentStatus = Context.Request.Query["status"].ToString().ToLower();
+				}
+				<div class="btn-group" role="group">
+					<a asp-controller="Order" asp-action="OrderIndex" asp-route-status="all" 
+					   class="btn btn-primary @(string.IsNullOrEmpty(currentStatus) || currentStatus == "all" ? "active" : "")">
+						All
+					</a>
+					<a asp-controller="Order" asp-action="OrderIndex" asp-route-status="approved" 
+					   class="btn btn-success @(currentStatus == "approved" ? "active" : "")">
+						Approved
+					</a>
+					<a asp-controller="Order" asp-action="OrderIndex" asp-route-status="readyforpickup" 
+					   class="btn btn-info @(currentStatus == "readyforpickup" ? "active" : "")">
+						Ready for Pickup
+					</a>
+					<a asp-controller="Order" asp-action="OrderIndex" asp-route-status="cancelled" 
+					   class="btn btn-danger @(currentStatus == "cancelled" ? "active" : "")">
+						Cancelled
+					</a>
+					<a asp-controller="Order" asp-action="OrderIndex" asp-route-status="completed"
+					   class="btn btn-success @(currentStatus == "completed" ? "active" : "")">
+						Completed
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="card-body p-4 form-card-body">
+		<div class="table-responsive category-scrollable" style="max-height: 600px; overflow-y: auto;">
+			<table id="tblData" class="table table-hover align-middle mb-0 form-table" style="width:100%">
+				<thead class="table-light">
+					<tr>
+						<th class="fw-semibold" style="width: 100px;">
+							<i class="text-primary me-1"></i>ID
+						</th>
+						<th class="fw-semibold">
+							<i class="text-primary me-1"></i>Email
+						</th>
+						<th class="fw-semibold">
+							<i class="text-primary me-1"></i>Name
+						</th>
+
+						<th class="fw-semibold">
+							<i class="text-primary me-1"></i>Phone
+						</th>
+						<th class="fw-semibold">
+							<i class="text-primary me-1"></i>Status
+						</th>
+						<th class="fw-semibold">
+							<i class="bi bi-currency-dollar text-primary me-1"></i>Total
+						</th>
+					<th class="text-center fw-semibold" style="width: 120px;">
+						<i class="bi bi-gear text-primary me-1"></i>Actions
+					</th>
+					</tr>
+				</thead>
+				<tbody>
+					<!-- DataTables will populate this -->
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+    <script src="~/js/order.js"></script>
+}

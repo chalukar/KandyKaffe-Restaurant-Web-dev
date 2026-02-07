@@ -1,0 +1,55 @@
+﻿@model LoginRequestDto
+
+<section class="auth-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+                <div class="card shadow auth-card border-0">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-semibold mb-2">Welcome Back</h2>
+                            <p class="text-muted mb-0">Sign in to manage your orders and rewards.</p>
+                        </div>
+                        <form method="post" novalidate>
+                            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Username</label>
+                                <input asp-for="UserName" class="form-control form-control" placeholder="Enter your username" autocomplete="username" />
+                                <span asp-validation-for="UserName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Password</label>
+                                <input asp-for="Password" type="password" class="form-control form-control" placeholder="Enter your password" autocomplete="current-password" />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe" />
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <a class="text-decoration-none small" href="#">Forgot password?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 btn-lg">Login</button>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <p class="mb-0 text-muted">
+                                New to KandyKaffe?
+                                <a class="text-decoration-none fw-semibold" asp-controller="Auth" asp-action="Register">Create an account</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,115 @@
+@model CategoryDto
+@{
+    ViewData["Title"] = "Update Category";
+}
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<form asp-action="CategoryUpdate" class="needs-validation" novalidate>
+    <input asp-for="Id" type="hidden" />
+    <div class="card form-card shadow-lg border-0 mt-4 category-form-card">
+        <div class="card-header form-card-header header-update-gradient text-dark py-4">
+            <div class="text-center">
+                <h2 class="mb-0 fw-bold">
+                    <i class="bi bi-pencil-square me-2"></i>Update Category
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Modify category details and keep your catalog organised</p>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-upc-scan text-primary me-2"></i>Category Code
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-hash text-muted"></i>
+                        </span>
+                        <input asp-for="CategoryCode"
+                               class="form-control category-form-control"
+                               placeholder="e.g., CAT001"
+                               style="border-left: none;"
+                               data-uppercase="true"
+                               required />
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Keep the code unique for easier identification
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="CategoryCode"></span>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-tag text-primary me-2"></i>Category Name
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-folder text-muted"></i>
+                        </span>
+                        <input asp-for="CategoryName"
+                               class="form-control category-form-control"
+                               placeholder="e.g., Beverages"
+                               style="border-left: none;"
+                               required />
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Use a descriptive name that customers recognise
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="CategoryName"></span>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-card-text text-primary me-2"></i>Description
+                        <span class="text-muted small">(Optional)</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light align-items-start pt-3" style="border-right: none;">
+                            <i class="bi bi-pencil text-muted"></i>
+                        </span>
+                        <textarea asp-for="CategoryDescription"
+                                  class="form-control category-form-control"
+                                  rows="4"
+                                  placeholder="Enter description..."
+                                  style="border-left: none; resize: vertical;"></textarea>
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Optional details shown internally for the team
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="CategoryDescription"></span>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 pt-3 border-top">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a asp-action="CategoryIndex"
+                               class="btn btn-outline-secondary btn-lg w-100 category-btn category-btn-outline shadow-sm fw-semibold">
+                                <i class="bi bi-arrow-left-circle me-2"></i>Back to List
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg w-100 category-btn category-btn-primary shadow-sm fw-semibold">
+                                <i class="bi bi-save-fill me-2"></i>Update Category
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

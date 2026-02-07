@@ -1,0 +1,128 @@
+﻿
+@model ProductDto
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<form asp-action="ProductCreate" class="needs-validation" novalidate enctype="multipart/form-data">
+    <div class="card form-card shadow-lg border-0 mt-4 category-form-card">
+        <div class="card-header form-card-header header-create-gradient text-white py-4">
+            <div class="text-center">
+                <h2 class="mb-0 fw-bold">
+                    <i class="bi bi-box-seam me-2"></i>Create Product
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Add a new item to your menu and assign it to a subcategory.</p>
+            </div>
+        </div>
+        <div class="card-body form-card-body p-4">
+            <div class="row g-4">
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-diagram-3 text-primary me-2"></i>Subcategory
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-tags text-muted"></i>
+                        </span>
+                        <select asp-for="SubCategoryId"
+                                class="form-select category-form-control"
+                                style="border-left: none;"
+                                asp-items="@ViewBag.SubCategoryList"
+                                required>
+                            <option value="">-- Select a Subcategory --</option>
+                        </select>
+                    </div>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="SubCategoryId"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="category-form-label">
+                        <i class="bi bi-upc text-primary me-2"></i>Product Name
+                        <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="Name" class="form-control category-form-control" placeholder="Enter a product name" required />
+                    <div class="category-validation-message">
+                        <span asp-validation-for="Name"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="category-form-label">
+                        <i class="bi bi-image text-primary me-2"></i>Image URL
+                    </label>
+                    <input asp-for="Image" class="form-control category-form-control" placeholder="https://..." />
+                    <input asp-for="ImageUrl" hidden class="form-control category-form-control" placeholder="https://..." />
+                    <div class="category-validation-message">
+                        <span asp-validation-for="Image"></span>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-card-text text-primary me-2"></i>Description
+                    </label>
+                    <textarea asp-for="Description" class="form-control category-form-control" rows="4" placeholder="Describe the product"></textarea>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="Description"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="category-form-label">
+                        <i class="bi bi-cash-stack text-primary me-2"></i>Price
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-currency-dollar text-muted"></i>
+                        </span>
+                        <input asp-for="Price" class="form-control category-form-control" style="border-left: none;" required />
+                    </div>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="Price"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-center">
+                    <div>
+                        <label class="category-form-label d-block mb-2">
+                            <i class="bi bi-toggle-on text-primary me-2"></i>Active Status
+                        </label>
+                        <div class="form-check form-switch">
+                            <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+                            <label class="form-check-label" for="IsActive">Mark as available</label>
+                        </div>
+                        <div class="category-validation-message">
+                            <span asp-validation-for="IsActive"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 pt-3 border-top">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a asp-action="ProductIndex"
+                               class="btn btn-outline-secondary btn-lg w-100 category-btn category-btn-outline shadow-sm fw-semibold">
+                                <i class="bi bi-arrow-left-circle me-2"></i>Back to List
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 category-btn category-btn-primary shadow-sm fw-semibold">
+                                <i class="bi bi-check-circle-fill me-2"></i>Create Product
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} 

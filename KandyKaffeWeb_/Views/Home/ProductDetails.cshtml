@@ -1,0 +1,71 @@
+@model ProductDto
+
+<link rel="stylesheet" href="~/css/home-menu.css" asp-append-version="true" />
+
+<form method="post" class="product-detail-form">
+    <input asp-for="ProductId" type="hidden" />
+
+    <div class="product-detail-card">
+        <div class="product-detail-grid">
+            <div class="product-detail-image">
+                <div class="product-detail-image-frame">
+                    <img src="@(Model.ImageUrl + (Model.ImageUrl?.Contains("?") == true ? "&" : "?") + "v=" + Model.ProductId)" alt="@Model.Name" />
+                </div>
+            </div>
+
+            <div class="product-detail-content">
+                <span class="product-detail-tag">@(Model.SubCategory?.SubCategoryName ?? "Other")</span>
+                <h2 class="product-detail-title">@Model.Name</h2>
+                <div class="product-detail-rating mb-3">
+                    <span class="stars">★ ★ ★ ★ ☆</span>
+                    <small class="text-muted">24 reviews</small>
+                </div>
+                <p class="product-detail-description">
+                    @Html.Raw(string.IsNullOrWhiteSpace(Model.Description) ? "No description available." : Model.Description)
+                </p>
+
+                <div class="product-detail-price mb-4">
+                    <span>@Model.Price.ToString("$#,##0.00")</span>
+                </div>
+
+                <div class="product-detail-actions row g-3 align-items-center">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Quantity</label>
+                        <input asp-for="Count" class="form-control" min="1" />
+                        <span asp-validation-for="Count" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-8 d-flex gap-2">
+                        <button type="submit" 
+                                class="btn btn-primary category-btn category-btn-primary flex-fill" 
+                                style="background: #1a5d1a !important; border-color: #1a5d1a !important;"
+                                @(Model.IsActive ? "" : "disabled")>
+                            <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary category-btn category-btn-outline">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Menu
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-detail-meta mt-4">
+                    <div>
+                        <strong>Status:</strong> 
+                        @if (Model.IsActive)
+                        {
+                            <span class="text-success">In Stock</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Out of Stock</span>
+                        }
+                    </div>
+                    <div><strong>Category:</strong> @(Model.SubCategory?.CategoryName ?? "N/A")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

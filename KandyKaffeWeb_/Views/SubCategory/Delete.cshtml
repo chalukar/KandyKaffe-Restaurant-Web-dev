@@ -1,0 +1,52 @@
+﻿@model SubCategoryDto
+@using KandyKaffeWeb_Models
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<form asp-action="Delete" method="post">
+    <div class="card form-card shadow-lg border-0 mt-4 category-form-card">
+        <div class="card-header form-card-header header-delete-gradient text-white py-4">
+            <div class="text-center">
+                <h2 class="mb-0 fw-bold">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Subcategory
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Deleting this subcategory cannot be undone. Please confirm.</p>
+            </div>
+        </div>
+        <div class="card-body form-card-body p-4">
+            <input asp-for="Id" type="hidden" />
+            <div class="row g-4">
+                <div class="col-12">
+                    <label class="category-form-label">Subcategory Code</label>
+                    <input asp-for="SubCategoryCode" disabled class="form-control category-form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="category-form-label">Subcategory Name</label>
+                    <input asp-for="SubCategoryName" disabled class="form-control category-form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="category-form-label">Category ID</label>
+                    <input asp-for="CategoryId" disabled class="form-control category-form-control" />
+                </div>
+                <div class="col-12">
+                    <label class="category-form-label">Description</label>
+                    <textarea asp-for="SubCategoryDescription" disabled class="form-control category-form-control" rows="3"></textarea>
+                </div>
+                <div class="col-12 mt-4 pt-3 border-top">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg w-100 category-btn category-btn-outline shadow-sm fw-semibold">
+                                <i class="bi bi-arrow-left-circle me-2"></i>Back to List
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit" class="btn btn-danger btn-lg w-100 category-btn category-btn-danger shadow-sm fw-semibold">
+                                <i class="bi bi-trash-fill me-2"></i>Delete Subcategory
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

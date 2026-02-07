@@ -1,0 +1,164 @@
+﻿@model CategoryDto
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<form asp-action="CategoryCreate" class="needs-validation" novalidate>
+    <div class="card form-card shadow-lg border-0 mt-4 category-form-card">
+        <div class="card-header form-card-header header-create-gradient text-white py-4">
+            <div class="text-center">
+                <h2 class="mb-0 fw-bold">
+                    <i class="bi bi-plus-circle-fill me-2"></i>Create New Category
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Add a new category to organize your products</p>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <!-- Category Code Field -->
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-upc-scan text-primary me-2"></i>Category Code
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-hash text-muted"></i>
+                        </span>
+                        <input asp-for="CategoryCode" 
+                               class="form-control category-form-control" 
+                               placeholder="e.g., CAT001"
+                               style="border-left: none;"
+                               data-uppercase="true"
+                               required />
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Unique identifier for the category (e.g., CAT001)
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="CategoryCode"></span>
+                    </div>
+                </div>
+
+                <!-- Category Name Field -->
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-tag text-primary me-2"></i>Category Name
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-folder text-muted"></i>
+                        </span>
+                        <input asp-for="CategoryName" 
+                               class="form-control category-form-control" 
+                               placeholder="e.g., Beverages"
+                               style="border-left: none;"
+                               required />
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Display name for the category (must be unique)
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="CategoryName"></span>
+                    </div>
+                </div>
+
+                <!-- Description Field -->
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-card-text text-primary me-2"></i>Description
+                        <span class="text-muted small">(Optional)</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light align-items-start pt-3" style="border-right: none;">
+                            <i class="bi bi-pencil text-muted"></i>
+                        </span>
+                        <textarea asp-for="CategoryDescription" 
+                                  class="form-control category-form-control" 
+                                  rows="4"
+                                  placeholder="Enter description..."
+                                  style="border-left: none; resize: vertical;"></textarea>
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Provide additional details about this category
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="CategoryDescription"></span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="col-12 mt-4 pt-3 border-top">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a asp-action="CategoryIndex" 
+                               class="btn btn-outline-secondary btn-lg w-100 category-btn category-btn-outline shadow-sm fw-semibold">
+                                <i class="bi bi-arrow-left-circle me-2"></i>Back to List
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit" 
+                                    class="btn btn-primary btn-lg w-100 category-btn category-btn-primary shadow-sm fw-semibold">
+                                <i class="bi bi-check-circle-fill me-2"></i>Create Category
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Bootstrap validation
+        (function() {
+            'use strict';
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+
+        // Auto-format Category Code to uppercase
+        document.querySelector('input[name="CategoryCode"]')?.addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+
+        // Add icon to validation error messages
+        function addValidationIcons() {
+            document.querySelectorAll('.validation-message span.field-validation-error').forEach(function(span) {
+                if (span.textContent.trim() && !span.querySelector('i')) {
+                    var icon = document.createElement('i');
+                    icon.className = 'bi bi-exclamation-triangle-fill';
+                    span.insertBefore(icon, span.firstChild);
+                }
+            });
+        }
+
+        // Run on page load and after validation
+        document.addEventListener('DOMContentLoaded', addValidationIcons);
+        
+        // Also run after form validation
+        document.querySelector('form.needs-validation')?.addEventListener('submit', function() {
+            setTimeout(addValidationIcons, 100);
+        });
+
+        // Watch for dynamically added validation messages
+        var observer = new MutationObserver(addValidationIcons);
+        document.querySelectorAll('.validation-message').forEach(function(div) {
+            observer.observe(div, { childList: true, subtree: true });
+        });
+    </script>
+} 

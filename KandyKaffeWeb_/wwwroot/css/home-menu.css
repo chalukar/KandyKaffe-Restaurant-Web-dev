@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+/* KandyKaffe Theme Colors - Based on Logo */
+:root {
+    --kk-primary: #1a5d1a;
+    /* Dark green - logo background */
+    --kk-secondary: #ff6b35;
+    /* Orange - logo flame */
+    --kk-accent: #dc2626;
+    /* Red - logo chili peppers */
+    --kk-light: #fff8e7;
+    /* Cream - logo chef hat */
+    --kk-dark: #0d3d0d;
+    /* Darker green for depth */
+}
+
+/* Section Styling */
+.section-eyebrow {
+    letter-spacing: 0.25rem;
+    text-transform: uppercase;
+    color: #B9B9B9;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.section-title {
+    font-weight: 700;
+    color: #333;
+    margin-top: 0.5rem;
+}
+
+.section-title span {
+    color: #ff6b35;
+    /* Orange accent - matches logo flame */
+}
+
+/* Tab Navigation */
+.menu-tabs {
+    margin-bottom: 3rem;
+}
+
+.menu-tab {
+    border: none;
+    background: #f5f5f5;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.menu-tab.active {
+    background: linear-gradient(135deg, #ff6b35 0%, #ffa500 100%);
+    /* Orange gradient - matches logo flame */
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+}
+
+.menu-tab:hover:not(.active) {
+    background: #e0e0e0;
+}
+
+/* Product Card */
+.menu-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e8e8e8;
+}
+
+.menu-card:hover {
+    border-color: var(--kk-secondary);
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Image */
+.menu-card-image {
+    position: relative;
+    padding-top: 75%;
+    overflow: hidden;
+    background: #f8f8f8;
+}
+
+.menu-card-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover .menu-card-image img {
+    transform: scale(1.05);
+}
+
+/* Card Body */
+.menu-card-body {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+/* Rating Stars */
+.menu-card-rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-card-rating .stars {
+    color: #ffa500;
+    /* Orange/yellow stars - matches logo flame */
+    font-size: 1rem;
+    letter-spacing: 0.1rem;
+    line-height: 1;
+}
+
+/* Product Title */
+.menu-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.50rem;
+    line-height: 1.4;
+    min-height: 2rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Short Description */
+.short-desc {
+    font-size: 0.875rem;
+    color: #6c757d;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Limit to 2 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 2.6rem;
+    /* 0.875rem * 1.5 * 2 lines */
+}
+
+/* Alternative: 3 lines version */
+.short-desc-3 {
+    font-size: 0.875rem;
+    color: #6c757d;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    /* Limit to 3 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 3.9375rem;
+    /* 0.875rem * 1.5 * 3 lines */
+}
+
+/* Price */
+.menu-card-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #dc2626;
+    /* Red price - matches logo chili peppers */
+    margin-bottom: 1rem;
+}
+
+/* Action Buttons */
+.menu-card-actions {
+    margin-top: 1rem;
+}
+
+.action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, #ff6b35 0%, #ffa500 100%);
+    /* Orange gradient - matches logo flame */
+    color: #fff;
+    border-color: #ff6b35;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.action-btn i {
+    font-size: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .menu-card-title {
+        font-size: 1rem;
+        min-height: 2.4rem;
+    }
+
+    .menu-card-price {
+        font-size: 1.3rem;
+    }
+
+    .action-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Hidden Card for Load More Functionality */
+.hidden-card {
+    display: none !important;
+}
+
+/* Load More Button */
+#load-more-btn {
+    background: linear-gradient(135deg, #ff6b35 0%, #ffa500 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+#load-more-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+    background: linear-gradient(135deg, #ffa500 0%, #ff6b35 100%);
+}
+
+#load-more-btn:active {
+    transform: translateY(-1px);
+}
+
+#load-more-btn i {
+    transition: transform 0.3s ease;
+}
+
+#load-more-btn:hover i {
+    transform: translateY(3px);
+}
+
+/* Product Detail Card (keep existing styles) */
+.product-detail-card {
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem;
+    margin: 3rem auto;
+    max-width: 1100px;
+}
+
+.product-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.product-detail-image-frame {
+    position: relative;
+    padding-top: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+}
+
+.product-detail-image-frame img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-detail-image-frame:hover img {
+    transform: scale(1.08);
+}
+
+.product-detail-tag {
+    display: inline-block;
+    background: rgba(118, 75, 162, 0.1);
+    color: #764ba2;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.05rem;
+}
+
+.product-detail-title {
+    margin-top: 1.2rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.product-detail-rating .stars {
+    color: #f1c40f;
+    letter-spacing: 0.15rem;
+    font-size: 1rem;
+}
+
+.product-detail-description {
+    color: #6c757d;
+    line-height: 1.7;
+}
+
+.product-detail-price span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #dc2626;
+    /* Red price - matches logo chili peppers */
+}
+
+.product-detail-meta div {
+    color: #6c757d;
+    margin-bottom: 0.35rem;
+}
+
+.product-detail-form {
+    margin-top: 2rem;
+}
+/* Disabled state for out of stock products */
+.action-btn:disabled,
+.action-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #e0e0e0 !important;
+    border-color: #ccc !important;
+    color: #999 !important;
+}
+
+.action-btn:disabled:hover,
+.action-btn.disabled:hover {
+    background: #e0e0e0 !important;
+    border-color: #ccc !important;
+    color: #999 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Disabled state for primary buttons */
+.btn:disabled,
+.btn.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

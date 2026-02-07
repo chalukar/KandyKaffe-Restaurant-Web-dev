@@ -1,0 +1,296 @@
+@model OrderHeaderDto
+@using KandyKaffeWeb_.Utility
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<form method="post">
+    <div class="container mt-4">
+        <div class="card form-card shadow-lg border-0">
+            <!-- Header -->
+            <div class="card-header form-card-header header-index-gradient text-white py-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="mb-0 fw-bold text-white">
+                            <i class="bi bi-receipt-cutoff me-2"></i>Order Details
+                        </h2>
+                        <p class="mb-0 mt-2 opacity-75">Order ID: #@Model.OrderHeaderId</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <a asp-action="OrderIndex" class="btn btn-light category-btn shadow-sm fw-semibold">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="card-body form-card-body p-4">
+                <div class="row g-4">
+                    <!-- Customer Information Section -->
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0 fw-bold">
+                                    <i class="bi bi-person-circle me-2 text-primary"></i>Customer Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="category-input-group">
+                                    <label class="category-form-label">
+                                        <i class="bi bi-person me-2"></i>First Name
+                                    </label>
+                                    <input asp-for="FirstName" readonly class="form-control category-form-control" />
+                                </div>
+
+                                <div class="category-input-group">
+                                    <label class="category-form-label">
+                                        <i class="bi bi-person me-2"></i>Last Name
+                                    </label>
+                                    <input asp-for="LastName" readonly class="form-control category-form-control" />
+                                </div>
+
+                                <div class="category-input-group">
+                                    <label class="category-form-label">
+                                        <i class="bi bi-telephone me-2"></i>Phone
+                                    </label>
+                                    <input asp-for="Phone" readonly class="form-control category-form-control" />
+                                </div>
+
+                                <div class="category-input-group">
+                                    <label class="category-form-label">
+                                        <i class="bi bi-envelope me-2"></i>Email
+                                    </label>
+                                    <input asp-for="Email" readonly class="form-control category-form-control" />
+                                </div>
+
+                                <div class="category-input-group">
+                                    <label class="category-form-label">
+                                        <i class="bi bi-calendar-event me-2"></i>Order Date
+                                    </label>
+                                    <input value="@Model.OrderTime.ToString("MMMM dd, yyyy 'at' hh:mm tt")" readonly class="form-control category-form-control" />
+                                </div>
+
+                                <div class="category-input-group">
+                                    <label class="category-form-label">
+                                        <i class="bi bi-info-circle me-2"></i>Order Status
+                                    </label>
+                                    @{
+                                        var statusLower = (Model.Status ?? "").ToLower();
+                                        var statusClass = "bg-secondary";
+                                        var statusIcon = "bi-circle";
+                                        
+                                        if (statusLower == "pending") {
+                                            statusClass = "bg-warning";
+                                            statusIcon = "bi-clock-history";
+                                        } else if (statusLower == "approved") {
+                                            statusClass = "bg-success";
+                                            statusIcon = "bi-check-circle-fill";
+                                        } else if (statusLower == "completed") {
+                                            statusClass = "bg-success";
+                                            statusIcon = "bi-check2-all";
+                                        } else if (statusLower == "cancelled") {
+                                            statusClass = "bg-danger";
+                                            statusIcon = "bi-x-circle-fill";
+                                        } else if (statusLower.Contains("ready") && statusLower.Contains("pickup")) {
+                                            statusClass = "bg-info";
+                                            statusIcon = "bi-box-seam-fill";
+                                        }
+                                    }
+                                    <div class="input-group">
+                                        <span class="badge @statusClass text-white category-badge px-3 py-2 w-100 text-start" style="font-size: 1rem;">
+                                            <i class="bi @statusIcon me-2"></i>@Model.Status
+                                        </span>
+                                    </div>
+                                </div>
+
+                                @if ((User.IsInRole(SD.RoleAdmin)) || (User.IsInRole(SD.RoleSuperAdmin)))
+                                {
+                                    <hr class="my-3" />
+                                    <h6 class="fw-bold text-muted mb-3">
+                                        <i class="bi bi-shield-lock me-2"></i>Payment Information
+                                    </h6>
+                                    
+                                    <div class="category-input-group">
+                                        <label class="category-form-label">
+                                            <i class="bi bi-key me-2"></i>Stripe Session ID
+                                        </label>
+                                        <input asp-for="StripeSessionId" readonly class="form-control category-form-control font-monospace small" />
+                                    </div>
+
+                                    <div class="category-input-group">
+                                        <label class="category-form-label">
+                                            <i class="bi bi-credit-card me-2"></i>Payment Intent ID
+                                        </label>
+                                        <input asp-for="PaymentIntentId" readonly class="form-control category-form-control font-monospace small" />
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Section -->
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0 fw-bold">
+                                    <i class="bi bi-cart-check me-2 text-primary"></i>Order Summary
+                                </h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="category-scrollable" style="max-height: 400px; overflow-y: auto;">
+                                    @if (Model.OrderDetails != null && Model.OrderDetails.Any())
+                                    {
+                                        @foreach (var detail in Model.OrderDetails)
+                                        {
+                                            <div class="card border-0 border-bottom shadow-sm mb-2 mx-3 mt-3">
+                                                <div class="card-body p-3">
+                                                    <div class="row align-items-center">
+                                                        <div class="col-8">
+                                                            <h6 class="mb-2 fw-bold text-dark">
+                                                                <i class="bi bi-box-seam me-2 text-primary"></i>@detail.ProductName
+                                                            </h6>
+                                                            <div class="d-flex flex-column gap-1">
+                                                                <small class="text-muted">
+                                                                    <i class="bi bi-currency-dollar me-1"></i>Price: <span class="fw-semibold">@detail.Price.ToString("c")</span>
+                                                                </small>
+                                                                <small class="text-muted">
+                                                                    <i class="bi bi-123 me-1"></i>Quantity: <span class="fw-semibold">@detail.Count</span>
+                                                                </small>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-4 text-end">
+                                                            <h5 class="mb-0 text-success fw-bold">
+                                                                @((detail.Count * detail.Price).ToString("c"))
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center py-5">
+                                            <i class="bi bi-inbox display-4 text-muted mb-3"></i>
+                                            <p class="text-muted">No order items found</p>
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Total Section -->
+                                <div class="card border-0 bg-primary text-white mx-3 mb-3 mt-3 shadow-lg">
+                                    <div class="card-body p-4">
+                                        <div class="row align-items-center">
+                                            <div class="col-6">
+                                                <h4 class="mb-0 fw-bold">
+                                                    <i class="bi bi-calculator me-2"></i>TOTAL
+                                                </h4>
+                                            </div>
+                                            <div class="col-6 text-end">
+                                                <h3 class="mb-0 fw-bold">@Model.OrderTotal.ToString("c")</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Admin Action Buttons -->
+                                @if ((User.IsInRole(SD.RoleAdmin)) || (User.IsInRole(SD.RoleSuperAdmin)))
+                                {
+                                    <div class="px-3 pb-3">
+                                        @if (Model.Status == SD.Status_Approved)
+                                        {
+                                            <button asp-action="OrderReadyForPickup" asp-route-orderId="@Model.OrderHeaderId" 
+                                                    type="submit" class="btn btn-info category-btn w-100 mb-2 shadow-sm text-white fw-semibold"
+                                                onclick="return confirm('Are you sure you want to mark this order as Ready for Pickup?');">
+                                                <i class="bi bi-box-seam-fill me-2"></i>Ready for Pickup
+                                            </button>
+                                        }
+                                        
+                                        @if (Model.Status == SD.Status_ReadyForPickup)
+                                        {
+                                            <button asp-action="CompleteOrder" asp-route-orderId="@Model.OrderHeaderId" 
+                                                    type="submit" class="btn btn-success category-btn w-100 mb-2 shadow-sm text-white fw-semibold"
+                                                onclick="return confirm('Are you sure you want to mark this order as Completed?');">
+                                                <i class="bi bi-check-circle-fill me-2"></i>Complete Order
+                                            </button>
+                                        }
+                                        
+                                        @if (Model.Status == SD.Status_ReadyForPickup || Model.Status == SD.Status_Approved)
+                                        {
+                                            <button asp-action="CancelOrder" asp-route-orderId="@Model.OrderHeaderId" 
+                                                    type="submit" class="btn btn-danger category-btn w-100 shadow-sm text-white fw-semibold"
+                                                    onclick="return confirm('Are you sure you want to cancel this order?');">
+                                                <i class="bi bi-x-circle-fill me-2"></i>Cancel Order
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                                @* STATUS HISTORY / PROCESS STEPS *@
+                                @if (Model.StatusHistory != null && Model.StatusHistory.Any())
+                                {
+                                    <div class="px-3 pb-3">
+                                        <h5 class="fw-semibold mb-2">
+                                            <i class="bi bi-clock-history me-2"></i>Status Progress
+                                        </h5>
+
+                                        <ol class="list-group list-group-numbered">
+                                            @foreach (var h in Model.StatusHistory.OrderBy(h => h.ChangedAt))
+                                            {
+                                                var status = h.NewStatus?.ToLower() ?? "";
+                                                var bgClass = "bg-secondary";
+                                                var icon = "bi-circle";
+
+                                                if (status == SD.Status_Pending.ToLower())
+                                                {
+                                                    bgClass = "bg-warning text-dark";
+                                                    icon = "bi-clock-history";
+                                                }
+                                                else if (status == SD.Status_Approved.ToLower())
+                                                {
+                                                    bgClass = "bg-success text-white";
+                                                    icon = "bi-check-circle-fill";
+                                                }
+                                                else if (status == SD.Status_Completed.ToLower())
+                                                {
+                                                    bgClass = "bg-success text-white";
+                                                    icon = "bi-check2-all";
+                                                }
+                                                else if (status == SD.Status_Cancelled.ToLower())
+                                                {
+                                                    bgClass = "bg-danger text-white";
+                                                    icon = "bi-x-circle-fill";
+                                                }
+                                                else if (status.Contains("ready") && status.Contains("pickup"))
+                                                {
+                                                    bgClass = "bg-info text-white";
+                                                    icon = "bi-box-seam-fill";
+                                                }
+
+                                                <li class="list-group-item d-flex justify-content-between align-items-center border-0 ps-0">
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="badge rounded-pill @bgClass me-3 px-3 py-2">
+                                                            <i class="bi @icon me-1"></i>@h.NewStatus
+                                                        </span>
+                                                    </div>
+                                                    <div class="text-end">
+                                                        <small class="text-muted d-block">
+                                                            @h.ChangedAt.ToString("yyyy-MM-dd HH:mm")
+                                                        </small>
+                                                        @if (!string.IsNullOrEmpty(h.ChangedBy))
+                                                        {
+                                                            <small class="text-muted">by @h.ChangedBy</small>
+                                                        }
+                                                    </div>
+                                                </li>
+                                            }
+                                        </ol>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

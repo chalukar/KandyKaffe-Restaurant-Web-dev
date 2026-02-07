@@ -1,0 +1,181 @@
+@model SubCategoryDto
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using KandyKaffeWeb_Models
+@{
+    ViewData["Title"] = "Edit Subcategory";
+}
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<form asp-action="Edit" class="needs-validation" novalidate>
+    <input asp-for="Id" type="hidden" />
+    <div class="card form-card shadow-lg border-0 mt-4 category-form-card">
+        <div class="card-header form-card-header header-update-gradient text-dark py-4">
+            <div class="text-center">
+                <h2 class="mb-0 fw-bold">
+                    <i class="bi bi-pencil-square me-2"></i>Edit Subcategory
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Update the details of the selected subcategory</p>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-upc-scan text-primary me-2"></i>Subcategory Code
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-hash text-muted"></i>
+                        </span>
+                        <input asp-for="SubCategoryCode"
+                               class="form-control category-form-control"
+                               placeholder="Update the subcategory code"
+                               style="border-left: none;"
+                               data-uppercase="true"
+                               required />
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Keep this code unique across all subcategories
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="SubCategoryCode"></span>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-diagram-2 text-primary me-2"></i>Subcategory Name
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-folder text-muted"></i>
+                        </span>
+                        <input asp-for="SubCategoryName"
+                               class="form-control category-form-control"
+                               placeholder="Update the subcategory name"
+                               style="border-left: none;"
+                               required />
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Ensure the name clearly reflects the subcategory contents
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="SubCategoryName"></span>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-card-text text-primary me-2"></i>Description
+                        <span class="text-muted small">(Optional)</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light align-items-start pt-3" style="border-right: none;">
+                            <i class="bi bi-pencil text-muted"></i>
+                        </span>
+                        <textarea asp-for="SubCategoryDescription"
+                                  class="form-control category-form-control"
+                                  rows="4"
+                                  placeholder="Describe what belongs in this subcategory"
+                                  style="border-left: none; resize: vertical;"></textarea>
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Optional details to guide admins and customers
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="SubCategoryDescription"></span>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-tags text-primary me-2"></i>Parent Category
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-stack text-muted"></i>
+                        </span>
+                        <select asp-for="CategoryId"
+                                class="form-select category-form-control"
+                                style="border-left: none;"
+                                asp-items="@(ViewBag.Categories as IEnumerable<CategoryDto>)?.Select(c => new SelectListItem { Value = c.Id.ToString(), Text = c.CategoryName })"
+                                required>
+                            <option value="">-- Select a Category --</option>
+                        </select>
+                    </div>
+                    <small class="category-help-text">
+                        <i class="bi bi-info-circle me-1"></i>Select the category to which this subcategory belongs
+                    </small>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="CategoryId"></span>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 pt-3 border-top">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary btn-lg w-100 category-btn category-btn-outline shadow-sm fw-semibold">
+                                <i class="bi bi-arrow-left-circle me-2"></i>Back to List
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg w-100 category-btn category-btn-primary shadow-sm fw-semibold">
+                                <i class="bi bi-save-fill me-2"></i>Update Subcategory
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            'use strict';
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+
+        document.querySelector('input[name="SubCategoryCode"]')?.addEventListener('input', function (e) {
+            e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+
+        function addValidationIcons() {
+            document.querySelectorAll('.category-validation-message span.field-validation-error').forEach(function (span) {
+                if (span.textContent.trim() && !span.querySelector('i')) {
+                    var icon = document.createElement('i');
+                    icon.className = 'bi bi-exclamation-triangle-fill me-2';
+                    span.insertBefore(icon, span.firstChild);
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', addValidationIcons);
+        document.querySelector('form.needs-validation')?.addEventListener('submit', function () {
+            setTimeout(addValidationIcons, 100);
+        });
+
+        var observer = new MutationObserver(addValidationIcons);
+        document.querySelectorAll('.category-validation-message').forEach(function (div) {
+            observer.observe(div, { childList: true, subtree: true });
+        });
+    </script>
+}
+

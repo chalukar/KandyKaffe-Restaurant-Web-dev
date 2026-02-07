@@ -1,0 +1,30 @@
+﻿@model IEnumerable<OrderStatusHistoryDto>
+@{
+    ViewData["Title"] = "Order Status History";
+    var orderId = ViewBag.OrderId;
+}
+
+<h4>Order @orderId - Status History</h4>
+<a class="btn btn-link p-0 mb-3" asp-action="OrderIndex">Back to Orders</a>
+
+<table class="table table-sm table-striped">
+    <thead>
+        <tr>
+            <th>Changed At</th>
+            <th>Old Status</th>
+            <th>New Status</th>
+            <th>Changed By</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var h in Model.OrderByDescending(m => m.ChangedAt))
+        {
+            <tr>
+                <td>@h.ChangedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@h.OldStatus</td>
+                <td>@h.NewStatus</td>
+                <td>@h.ChangedBy</td>
+            </tr>
+        }
+    </tbody>
+</table>

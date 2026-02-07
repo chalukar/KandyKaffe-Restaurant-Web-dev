@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fa-solid fa-user me-2"></i>My Profile</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Name</label>
+                        <p class="form-control-plaintext">@User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <p class="form-control-plaintext">@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Role</label>
+                        <p class="form-control-plaintext">
+                            @string.Join(", ", User.Claims.Where(c => c.Type == System.Security.Claims.ClaimTypes.Role).Select(c => c.Value))
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

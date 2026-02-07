@@ -1,0 +1,6 @@
+@KandyKaffe.Services.OrderAPI_HostAddress = http://localhost:5050
+
+GET {{KandyKaffe.Services.OrderAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

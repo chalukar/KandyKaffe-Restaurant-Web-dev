@@ -1,0 +1,59 @@
+﻿
+@model ProductDto
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<form asp-action="ProductDelete" method="post">
+    <input asp-for="ProductId" type="hidden" />
+    <div class="card form-card shadow-lg border-0 mt-4 category-form-card">
+        <div class="card-header form-card-header header-delete-gradient text-white py-4">
+            <div class="text-center">
+                <h2 class="mb-0 fw-bold">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Product
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">This action cannot be undone. Review the product details before deleting.</p>
+            </div>
+        </div>
+        <div class="card-body form-card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="category-form-label">Product Name</label>
+                    <input asp-for="Name" disabled class="form-control category-form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="category-form-label">Subcategory</label>
+                    <input value="@((Model.SubCategory?.SubCategoryName) ?? "Unknown")" disabled class="form-control category-form-control" />
+                </div>
+                <div class="col-12">
+                    <label class="category-form-label">Description</label>
+                    <textarea asp-for="Description" disabled class="form-control category-form-control" rows="3"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="category-form-label">Price</label>
+                    <input value="@Model.Price.ToString("$#,##0.00")" disabled class="form-control category-form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="category-form-label">Status</label>
+                    <input value="@(Model.IsActive ? "Active" : "Inactive")" disabled class="form-control category-form-control" />
+                </div>
+                <div class="col-12 mt-4 pt-3 border-top">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a asp-action="ProductIndex" class="btn btn-outline-secondary btn-lg w-100 category-btn category-btn-outline shadow-sm fw-semibold">
+                                <i class="bi bi-arrow-left-circle me-2"></i>Back to List
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit" class="btn btn-danger btn-lg w-100 category-btn category-btn-danger shadow-sm fw-semibold">
+                                <i class="bi bi-trash-fill me-2"></i>Delete Product
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

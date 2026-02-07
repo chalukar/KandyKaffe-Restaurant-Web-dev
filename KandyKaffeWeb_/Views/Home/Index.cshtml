@@ -1,0 +1,104 @@
+@using System.Linq
+@model IEnumerable<ProductDto>
+
+@section FullWidthSection {
+    <partial name="_HeroSection" />
+}
+
+<link rel="stylesheet" href="~/css/home-menu.css" asp-append-version="true" />
+
+<section id="menu" class="menu section py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-eyebrow">We love Trend</span>
+            <h2 class="section-title display-5 fw-semibold">Check Our <span>KandyKaffe</span> Menu</h2>
+        </div>
+
+        <!-- Tab Navigation -->
+ @*        <div class="menu-tabs d-flex justify-content-center gap-3 mb-5" data-aos="fade-up" data-aos-delay="100">
+            <button class="menu-tab active" data-target="all">Feature Products</button>
+            <button class="menu-tab" data-target="latest">Latest Products</button>
+            <button class="menu-tab" data-target="popular">Popular Products</button>
+        </div> *@
+
+        <div class="menu-tabs d-flex justify-content-center gap-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <button class="menu-tab active" data-target="all">All</button>
+            @foreach (var category in Model.Select(p => p.SubCategory?.CategoryName ?? "Other").Distinct().OrderBy(c => c))
+            {
+                <button class="menu-tab" data-target="@category.Replace(" ", "-").ToLower()">@category</button>
+            }
+        </div>
+
+        <!-- Product Grid -->
+        <div class="row gy-4" id="product-grid" data-aos="fade-up" data-aos-delay="200">
+            @{
+                var index = 0;
+            }
+            @foreach (var product in Model)
+            {
+                var categoryKey = (product.SubCategory?.CategoryName ?? "Other").Replace(" ", "-").ToLower();
+                var hiddenClass = index >= 8 ? "hidden-card" : "";
+                <div class="col-12 col-sm-6 col-lg-3 menu-card-wrapper @hiddenClass" data-category="@categoryKey" data-index="@index">
+                    <div class="menu-card h-100">
+                        <!-- Product Image -->
+                        <div class="menu-card-image">
+                            <img src="@(product.ImageUrl + (product.ImageUrl?.Contains("?") == true ? "&" : "?") + "v=" + product.ProductId)" alt="@product.Name" />
+                        </div>
+
+                        <!-- Product Body -->
+                        <div class="menu-card-body">
+                            <!-- Product Name -->
+                            <h3 class="menu-card-title">@product.Name</h3>
+                            <!-- Rating -->
+                            <div class="menu-card-rating mb-2">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <!-- Short Description -->
+                            <div class="short-desc">
+                                @product.Description
+                            </div>
+
+                            <!-- Price -->
+                            <div class="menu-card-price mb-3">
+                                @product.Price.ToString("$#,##0.00")
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="menu-card-actions d-flex justify-content-center gap-2">
+                                <button class="action-btn @(product.IsActive ? "" : "disabled")" 
+                                        title="@(product.IsActive ? "Add to Cart" : "Out of Stock")" 
+                                        onclick="@(product.IsActive ? $"addToCart({product.ProductId})" : "return false;")"
+                                        @(product.IsActive ? "" : "disabled")>
+                                    <i class="bi bi-cart"></i>
+                                </button>
+                                <button class="action-btn" title="Add Quantity" onclick="addQuantity(@product.ProductId)">
+                                    <i class="bi bi-plus-lg"></i>
+                                </button>
+                                <button class="action-btn" title="Add to Favorites" onclick="addToFavorites(@product.ProductId)">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                index++;
+            }
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-5" id="load-more-container">
+            <button class="btn btn-primary btn-lg px-5" id="load-more-btn" onclick="loadMore()">
+                Load More <i class="bi bi-arrow-down-circle ms-2"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Set the product details URL for use by home.js
+        window.productDetailsUrl = '@Url.Action("ProductDetails", "Home")';
+    </script>
+    <script src="~/js/home.js" asp-append-version="true"></script>
+}
+

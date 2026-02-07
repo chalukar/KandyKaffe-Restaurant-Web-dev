@@ -1,0 +1,106 @@
+@model CouponDto
+@{
+    ViewData["Title"] = "Update Coupon";
+}
+
+<link rel="stylesheet" href="~/css/form-beautiful.css" asp-append-version="true" />
+
+<form asp-action="CouponUpdate" class="needs-validation" novalidate>
+    <input asp-for="CouponId" type="hidden" />
+    <div class="card form-card shadow-lg border-0 mt-4 category-form-card">
+        <div class="card-header form-card-header header-update-gradient text-dark py-4">
+            <div class="text-center">
+                <h2 class="mb-0 fw-bold">
+                    <i class="bi bi-pencil-square me-2"></i>Update Coupon
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Adjust the values to keep your promotions fresh.</p>
+            </div>
+        </div>
+        <div class="card-body form-card-body p-4">
+            <div class="row g-4">
+                <div class="col-12">
+                    <label class="category-form-label">
+                        <i class="bi bi-upc text-primary me-2"></i>Coupon Code
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-hash text-muted"></i>
+                        </span>
+                        <input asp-for="CouponCode"
+                               class="form-control category-form-control"
+                               placeholder="e.g., WELCOME10"
+                               style="border-left: none;"
+                               data-uppercase="true"
+                               required />
+                    </div>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="CouponCode"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="category-form-label">
+                        <i class="bi bi-cash-coin text-primary me-2"></i>Discount Amount
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-currency-dollar text-muted"></i>
+                        </span>
+                        <input asp-for="DiscountAmount"
+                               class="form-control category-form-control"
+                               placeholder="e.g., 10"
+                               style="border-left: none;"
+                               required />
+                    </div>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="DiscountAmount"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="category-form-label">
+                        <i class="bi bi-wallet2 text-primary me-2"></i>Minimum Order Amount
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group category-input-group">
+                        <span class="input-group-text bg-light" style="border-right: none;">
+                            <i class="bi bi-cart-check text-muted"></i>
+                        </span>
+                        <input asp-for="MinAmount"
+                               class="form-control category-form-control"
+                               placeholder="e.g., 50"
+                               style="border-left: none;"
+                               required />
+                    </div>
+                    <div class="category-validation-message">
+                        <span asp-validation-for="MinAmount"></span>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 pt-3 border-top">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a asp-action="CouponIndex"
+                               class="btn btn-outline-secondary btn-lg w-100 category-btn category-btn-outline shadow-sm fw-semibold">
+                                <i class="bi bi-arrow-left-circle me-2"></i>Back to List
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg w-100 category-btn category-btn-primary shadow-sm fw-semibold">
+                                <i class="bi bi-save-fill me-2"></i>Update Coupon
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
