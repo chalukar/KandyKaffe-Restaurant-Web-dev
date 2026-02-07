@@ -230,7 +230,7 @@ This project is for educational and portfolio purposes. Feel free to use it as a
 
 **Chaluka Rathnayake**
 
-- LinkedIn: [linkedin.com/in/chalukar](https://linkedin.com/in/chalukar)
+- LinkedIn: [linkedin.com/in/chalukar](https://www.linkedin.com/in/chaluka-rathnayake-a31a922b0/)
 - GitHub: [@chalukar](https://github.com/chalukar)
 
 ##  Acknowledgments
