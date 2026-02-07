@@ -16,7 +16,7 @@ KandyKaffe is a modern restaurant management platform that demonstrates enterpri
 - **Email Notifications**: Automated email notifications for order updates
 - **Reward System**: Customer loyalty and rewards program
 - **API Gateway**: Centralized API gateway using Ocelot for routing and load balancing
-- **Responsive Web UI**: Modern ASP.NET Core MVC web application
+- **Responsive Web UI**: ASP.NET Core Razor Pages
 
 ## Architecture
 
