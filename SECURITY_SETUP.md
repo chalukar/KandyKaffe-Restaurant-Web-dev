@@ -1,12 +1,12 @@
 # KandyKaffeWeb - Security Configuration Guide
 
-## 🔒 Security Setup Instructions
+##  Security Setup Instructions
 
 This repository uses **appsettings.json** files for configuration. To protect sensitive data, follow these steps:
 
 ---
 
-## 📋 Initial Setup for Developers
+##  Initial Setup for Developers
 
 ### 1. **Copy Example Configuration Files**
 
@@ -41,7 +41,7 @@ Edit each `appsettings.json` file with your local/development values:
 
 ---
 
-## 🚀 Production Deployment
+##  Production Deployment
 
 ### Option 1: Environment Variables (Recommended for Azure/Docker)
 
@@ -83,7 +83,7 @@ dotnet user-secrets set "ConnectionStrings:DevConnection" "your-connection-strin
 
 ---
 
-## 🔍 What's Protected
+##  What's Protected
 
 The following files are **excluded from git** (in `.gitignore`):
 
@@ -97,11 +97,11 @@ The following files **SHOULD BE** committed to git:
 
 - ✅ `appsettings.example.json` (template files with placeholders)
 - ✅ `appsettings.Development.json` (if it contains NO secrets)
-- ⚠️ `appsettings.json` - **ONLY if you remove all sensitive data first**
+-  `appsettings.json` - **ONLY if you remove all sensitive data first**
 
 ---
 
-## ⚠️ Before Pushing to GitHub
+##  Before Pushing to GitHub
 
 1. **Run this check**:
    ```powershell
@@ -123,7 +123,7 @@ The following files **SHOULD BE** committed to git:
 
 ---
 
-## 🛡️ Security Best Practices
+##  Security Best Practices
 
 1. **Never commit**:
    - Database passwords
@@ -144,7 +144,7 @@ The following files **SHOULD BE** committed to git:
 
 ---
 
-## 🆘 If You Accidentally Committed Secrets
+##  If You Accidentally Committed Secrets
 
 If you've already committed sensitive data:
 
@@ -161,6 +161,3 @@ git push --force
 
 ---
 
-## 📞 Support
-
-For questions about configuration, contact the development team.
