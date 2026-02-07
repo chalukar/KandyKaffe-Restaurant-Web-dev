@@ -25,7 +25,8 @@ builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<BackendApiAuthenticationHttpClientHandler>();
-builder.Services.AddScoped<IMessageBus, MessageBus>();
+builder.Services.AddScoped<IMessageBus>(sp => 
+    new MessageBus(builder.Configuration.GetValue<string>("ServiceBusConnectionString")));
 
 // Add HttpClient with error handling for missing configuration
 var productApiUrl = builder.Configuration["ServiceUrls:ProductAPI"];

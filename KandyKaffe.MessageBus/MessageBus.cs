@@ -10,10 +10,16 @@ namespace KandyKaffe.MessageBus
 {
     public class MessageBus : IMessageBus
     {
-        private string connectionString = "Endpoint=sb://kandykaffeweb.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=lRHy19C6Ueu0OlPcqLkP7wj+eu/gDQrTW+ASbCg2io0=";
+        private readonly string _connectionString;
+
+        public MessageBus(string connectionString)
+        {
+            _connectionString = connectionString;
+        }
+
         public async Task PublishMessage(object message, string topic_queue_Name)
         {
-            await using var client = new ServiceBusClient(connectionString);
+            await using var client = new ServiceBusClient(_connectionString);
 
             ServiceBusSender sender = client.CreateSender(topic_queue_Name);
 
