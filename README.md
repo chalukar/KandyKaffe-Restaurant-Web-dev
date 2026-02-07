@@ -157,7 +157,7 @@ dotnet run
 - **API Gateway**: `https://localhost:7000` (check Ocelot configuration)
 - **Swagger UI**: Available for each API service (e.g., `https://localhost:7001/swagger`)
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ├── KandyKaffe.GatewaySolution/
@@ -182,7 +182,7 @@ dotnet run
     └── MessageBus.cs            # Service Bus implementation
 ```
 
-## 🔒 Security
+##  Security
 
 This repository follows security best practices:
 
@@ -194,7 +194,7 @@ This repository follows security best practices:
 
 See [SECURITY_SETUP.md](SECURITY_SETUP.md) for detailed security configuration.
 
-## 🧪 Testing
+##  Testing
 
 To build and verify the solution:
 
@@ -203,7 +203,7 @@ dotnet build
 dotnet test
 ```
 
-## 📚 API Documentation
+##  API Documentation
 
 Each microservice provides Swagger documentation:
 
@@ -213,7 +213,7 @@ Each microservice provides Swagger documentation:
 - OrderAPI: `/swagger`
 - etc.
 
-## 🤝 Contributing
+##  Contributing
 
 This is a portfolio/learning project. Feel free to:
 
@@ -222,18 +222,18 @@ This is a portfolio/learning project. Feel free to:
 3. Make your changes
 4. Submit a pull request
 
-## 📄 License
+##  License
 
 This project is for educational and portfolio purposes. Feel free to use it as a reference for your own projects.
 
-## 👤 Author
+##  Author
 
 **Chaluka Rathnayake**
 
 - LinkedIn: [linkedin.com/in/chalukar](https://linkedin.com/in/chalukar)
 - GitHub: [@chalukar](https://github.com/chalukar)
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - Built as a comprehensive demonstration of microservices architecture
 - Inspired by real-world restaurant management systems
