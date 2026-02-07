@@ -374,3 +374,14 @@ appsettings.*.local.json
 
 # User Secrets (stored outside project directory)
 secrets.json
+
+# Azure deployment files - Infrastructure configuration
+**/Properties/ServiceDependencies/**/profile.arm.json
+*.pubxml
+*.publishproj
+PublishScripts/
+
+# Publish folders - Build artifacts
+**/publish/
+**/publish-*/
+**/Publish/
