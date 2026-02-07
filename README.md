@@ -8,9 +8,9 @@ KandyKaffe is a modern restaurant management platform that demonstrates enterpri
 
 ##  Key Features
 
-- ** Authentication & Authorization**: Secure JWT-based authentication with role-based access control
-- **🍕 Product Management**: Comprehensive product catalog with categories and subcategories
-- **🛒 Shopping Cart**: Real-time cart management with product customization
+- **Authentication & Authorization**: Secure JWT-based authentication with role-based access control
+- **Product Management**: Comprehensive product catalog with categories and subcategories
+- **Shopping Cart**: Real-time cart management with product customization
 - **🎟️ Coupon System**: Flexible discount and promotion management
 - **📦 Order Processing**: Complete order lifecycle management from placement to fulfillment
 - **📧 Email Notifications**: Automated email notifications for order updates
